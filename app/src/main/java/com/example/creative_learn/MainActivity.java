@@ -50,6 +50,8 @@ public class MainActivity extends AppCompatActivity {
         String userName = databaseHelper.getUserName(userEmail);
         if (userName != null && !userName.isEmpty()) {
             headerName.setText(userName);
+        } else {
+            headerName.setText("Welcome User");
         }
 
         // Find NavHostFragment
