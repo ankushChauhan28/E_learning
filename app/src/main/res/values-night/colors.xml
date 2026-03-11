@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_primary">#2C3E50</color>
+    <color name="navy_dark">#1A252F</color>
+    <color name="teal_primary">#4DB6AC</color>
+    <color name="teal_light">#80CBC4</color>
+    <color name="teal_dark">#00897B</color>
+    <color name="black">#FFFFFFFF</color> <!-- Invert text -->
+    <color name="white">#FF000000</color> <!-- Invert backgrounds -->
+    
+    <!-- Dark Mode specific surfaces -->
+    <color name="colorBackground">#121212</color>
+    <color name="colorSurface">#1E1E1E</color>
+    <color name="colorError">#CF6679</color>
+    <color name="colorOnError">#000000</color>
+</resources>

@@ -12,14 +12,21 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.creative_learn.database.DatabaseHelper;
 import com.example.creative_learn.utils.SessionManager;
 
+
 public class LoginActivity extends AppCompatActivity {
     private EditText emailInput, passwordInput;
     private DatabaseHelper databaseHelper;
     private SessionManager sessionManager;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
         setContentView(R.layout.activity_login);
 
         databaseHelper = new DatabaseHelper(this);

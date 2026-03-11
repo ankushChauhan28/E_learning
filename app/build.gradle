@@ -6,6 +6,10 @@ android {
     namespace 'com.example.creative_learn'
     compileSdk 34
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId "com.example.creative_learn"
         minSdk 24
@@ -13,6 +17,8 @@ android {
         versionCode 1
         versionName "1.0"
 
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -60,6 +66,11 @@ dependencies {
     // Lifecycle components
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.2'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2'
+
+    // Glide for image loading
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+
+    implementation 'com.google.guava:guava:31.1-android'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'

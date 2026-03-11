@@ -39,6 +39,8 @@ public class CoursesFragment extends Fragment {
     private void onCourseClick(Course course) {
         Bundle args = new Bundle();
         args.putString("title", course.getTitle());
+        args.putString("url", course.getUrl());
+        args.putInt("thumbnail", course.getThumbnailResId());
         
         Navigation.findNavController(requireView())
             .navigate(R.id.action_courses_to_courseDetails, args);

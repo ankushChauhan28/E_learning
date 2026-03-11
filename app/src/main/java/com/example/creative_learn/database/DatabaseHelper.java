@@ -17,13 +17,15 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
     private static final String TAG = "DatabaseHelper";
     private static final String DATABASE_NAME = "Elearning.db";
-    private static final int DATABASE_VERSION = 5;
+    private static final int DATABASE_VERSION = 103;
+
+    // Bookmarks table
+    private static final String TABLE_BOOKMARKS = "bookmarks";
 
     // Tables
     private static final String TABLE_USERS = "users";
     private static final String TABLE_COURSES = "courses";
     private static final String TABLE_COURSE_SECTIONS = "course_sections";
-    private static final String TABLE_VIDEO_PROGRESS = "video_progress";
     
     // Common columns
     private static final String COLUMN_ID = "id";
@@ -41,15 +43,9 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
     
     // Course sections columns
     private static final String COLUMN_COURSE_ID = "course_id";
-    private static final String COLUMN_VIDEO_FILE = "video_file";
-    private static final String COLUMN_VIDEO_RESOURCE = "video_resource";
 
-    // Video progress columns
-    private static final String COLUMN_VIDEO_ID = "video_id";
+    // Re-adding COLUMN_USER_EMAIL because Bookmarks table uses it
     private static final String COLUMN_USER_EMAIL = "user_email";
-    private static final String COLUMN_PROGRESS = "progress";
-    private static final String COLUMN_IS_COMPLETED = "is_completed";
-    private static final String COLUMN_LAST_POSITION = "last_position";
 
     private Context context;
 
@@ -86,27 +82,23 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
                     + COLUMN_COURSE_ID + " INTEGER,"
                     + COLUMN_TITLE + " TEXT,"
                     + COLUMN_DESCRIPTION + " TEXT,"
-                    + COLUMN_VIDEO_FILE + " TEXT,"
-                    + COLUMN_VIDEO_RESOURCE + " INTEGER,"
                     + "FOREIGN KEY(" + COLUMN_COURSE_ID + ") REFERENCES " 
                     + TABLE_COURSES + "(" + COLUMN_ID + ")"
                     + ")";
 
-            // Create video progress table
-            String CREATE_VIDEO_PROGRESS_TABLE = "CREATE TABLE " + TABLE_VIDEO_PROGRESS + "("
+
+            // Create bookmarks table
+            String CREATE_BOOKMARKS_TABLE = "CREATE TABLE " + TABLE_BOOKMARKS + "("
                     + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                    + COLUMN_VIDEO_ID + " TEXT,"
                     + COLUMN_USER_EMAIL + " TEXT,"
-                    + COLUMN_PROGRESS + " FLOAT,"
-                    + COLUMN_IS_COMPLETED + " INTEGER DEFAULT 0,"
-                    + COLUMN_LAST_POSITION + " LONG,"
-                    + "UNIQUE(" + COLUMN_VIDEO_ID + ", " + COLUMN_USER_EMAIL + ")"
+                    + COLUMN_COURSE_ID + " INTEGER,"
+                    + "UNIQUE(" + COLUMN_USER_EMAIL + ", " + COLUMN_COURSE_ID + ")"
                     + ")";
 
             db.execSQL(CREATE_USERS_TABLE);
             db.execSQL(CREATE_COURSES_TABLE);
             db.execSQL(CREATE_COURSE_SECTIONS_TABLE);
-            db.execSQL(CREATE_VIDEO_PROGRESS_TABLE);
+            db.execSQL(CREATE_BOOKMARKS_TABLE);
             
             // Insert default courses
             insertDefaultCourses(db);
@@ -121,25 +113,28 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         try {
-            if (oldVersion < 5) {
-                // Create video progress table if it doesn't exist
-                String CREATE_VIDEO_PROGRESS_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_VIDEO_PROGRESS + "("
-                        + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                        + COLUMN_VIDEO_ID + " TEXT,"
-                        + COLUMN_USER_EMAIL + " TEXT,"
-                        + COLUMN_PROGRESS + " FLOAT,"
-                        + COLUMN_IS_COMPLETED + " INTEGER DEFAULT 0,"
-                        + COLUMN_LAST_POSITION + " LONG,"
-                        + "UNIQUE(" + COLUMN_VIDEO_ID + ", " + COLUMN_USER_EMAIL + ")"
-                        + ")";
-                db.execSQL(CREATE_VIDEO_PROGRESS_TABLE);
-                Log.d(TAG, "Video progress table created successfully");
-            }
-            
             if (oldVersion < 4) {
-                // Previous upgrade logic
                 db.execSQL("ALTER TABLE " + TABLE_USERS + 
                     " ADD COLUMN " + COLUMN_PROFILE_IMAGE + " TEXT");
+            }
+
+
+            if (oldVersion < 6) {
+                String CREATE_BOOKMARKS_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_BOOKMARKS + "("
+                        + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
+                        + COLUMN_USER_EMAIL + " TEXT,"
+                        + COLUMN_COURSE_ID + " INTEGER,"
+                        + "UNIQUE(" + COLUMN_USER_EMAIL + ", " + COLUMN_COURSE_ID + ")"
+                        + ")";
+                db.execSQL(CREATE_BOOKMARKS_TABLE);
+            }
+
+            if (oldVersion < 103) {
+                // Reset courses to fix any thumbnail or title mismatches
+                db.execSQL("DELETE FROM " + TABLE_COURSES);
+                db.execSQL("DELETE FROM " + TABLE_COURSE_SECTIONS);
+                insertDefaultCourses(db);
+                insertDefaultCourseSections(db);
             }
             
             Log.d(TAG, "Database upgraded from " + oldVersion + " to " + newVersion);
@@ -177,45 +172,31 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (cCourseId != -1) {
             insertCourseSection(db, cCourseId,
                 "Introduction to C Programming",
-                "Learn the fundamentals and basics of C programming language",
-                "intro_c_vid.mp4",
-                R.raw.intro_c_vid);
+                "Learn the fundamentals and basics of C programming language");
                 
             insertCourseSection(db, cCourseId,
                 "Basic Structure of C Language",
-                "Understanding the core structure and syntax of C programs",
-                "struct_c_vid.mp4",
-                R.raw.struct_c_vid);
+                "Understanding the core structure and syntax of C programs");
                 
             insertCourseSection(db, cCourseId,
                 "Variables and Data Types in C",
-                "Learn about different variables and data types used in C",
-                "var_data_c_vid.mp4",
-                R.raw.var_data_c_vid);
+                "Learn about different variables and data types used in C");
                 
             insertCourseSection(db, cCourseId,
                 "Operators in C",
-                "Understanding different operators and their usage in C",
-                "op_c_vid.mp4",
-                R.raw.op_c_vid);
+                "Understanding different operators and their usage in C");
                 
             insertCourseSection(db, cCourseId,
                 "If Else Control Statements in C",
-                "Learn about conditional statements in C",
-                "ifelse_c_vid.mp4",
-                R.raw.ifelse_c_vid);
+                "Learn about conditional statements in C");
                 
             insertCourseSection(db, cCourseId,
                 "Switch Case Statement in C",
-                "Understanding switch case statements and their implementation",
-                "switch_c_vid.mp4",
-                R.raw.switch_c_vid);
+                "Understanding switch case statements and their implementation");
                 
             insertCourseSection(db, cCourseId,
                 "Loops in C",
-                "Learn about different types of loops in C",
-                "loop_c_vid.mp4",
-                R.raw.loop_c_vid);
+                "Learn about different types of loops in C");
         }
 
         // DSA Sections
@@ -223,63 +204,43 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (dsaCourseId != -1) {
             insertCourseSection(db, dsaCourseId,
                 "Introduction to DSA",
-                "Basic concepts and importance of Data Structures",
-                "dsa_vid.mp4",
-                R.raw.dsa_vid);
+                "Basic concepts and importance of Data Structures");
                 
             insertCourseSection(db, dsaCourseId,
                 "Arrays in DSA: Definition and Concepts",
-                "Understanding arrays and their implementation",
-                "ds_arr_vid.mp4",
-                R.raw.ds_arr_vid);
+                "Understanding arrays and their implementation");
                 
             insertCourseSection(db, dsaCourseId,
                 "Introduction to Multidimensional Arrays in DSA",
-                "Learn about multidimensional arrays and their usage",
-                "md_arr_vid.mp4",
-                R.raw.md_arr_vid);
+                "Learn about multidimensional arrays and their usage");
                 
             insertCourseSection(db, dsaCourseId,
                 "Overview of Data Structures",
-                "Comprehensive overview of different data structures",
-                "into_ds_vid.mp4",
-                R.raw.intro_ds_vid);
+                "Comprehensive overview of different data structures");
                 
             insertCourseSection(db, dsaCourseId,
                 "Definition and Advantages of Data Structures",
-                "Understanding the benefits and applications of data structures",
-                "def_ds_adv_vid.mp4",
-                R.raw.def_ds_adv_vid);
+                "Understanding the benefits and applications of data structures");
                 
             insertCourseSection(db, dsaCourseId,
                 "Types of Data Structures",
-                "Learn about various types of data structures",
-                "type_ds_vid.mp4",
-                R.raw.type_ds_vid);
+                "Learn about various types of data structures");
                 
             insertCourseSection(db, dsaCourseId,
                 "Basics of Dynamic Memory Allocation",
-                "Understanding memory allocation in programming",
-                "dma_vid.mp4",
-                R.raw.dma_vid);
+                "Understanding memory allocation in programming");
                 
             insertCourseSection(db, dsaCourseId,
                 "Memory Allocation in C: Using malloc()",
-                "Learn about malloc() function for memory allocation",
-                "dma_malloc_vid.mp4",
-                R.raw.dma_malloc_vid);
+                "Learn about malloc() function for memory allocation");
                 
             insertCourseSection(db, dsaCourseId,
                 "Memory Allocation in C: Using calloc()",
-                "Understanding calloc() function for memory allocation",
-                "dma_calloc_vid.mp4",
-                R.raw.dma_calloc_vid);
+                "Understanding calloc() function for memory allocation");
                 
             insertCourseSection(db, dsaCourseId,
                 "Memory Reallocation in C: Using realloc()",
-                "Learn about realloc() function for memory reallocation",
-                "dma_realloc_vid.mp4",
-                R.raw.dma_realloc_vid);
+                "Learn about realloc() function for memory reallocation");
         }
 
         // Java Programming Sections
@@ -287,51 +248,35 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (javaCourseId != -1) {
             insertCourseSection(db, javaCourseId,
                 "Introduction to Java Programming",
-                "Basic concepts and introduction to Java",
-                "intro_java_vid.mp4",
-                R.raw.intro_java_vid);
+                "Basic concepts and introduction to Java");
                 
             insertCourseSection(db, javaCourseId,
                 "Java Packages, Classes, and Methods",
-                "Understanding Java packages, classes, and methods",
-                "class_method_java_vid.mp4",
-                R.raw.class_method_java_vid);
+                "Understanding Java packages, classes, and methods");
                 
             insertCourseSection(db, javaCourseId,
                 "Access Modifiers in Java",
-                "Learn about public, private, and static modifiers",
-                "pub_pri_java_vid.mp4",
-                R.raw.pub_pri_java_vid);
+                "Learn about public, private, and static modifiers");
                 
             insertCourseSection(db, javaCourseId,
                 "Variables in Java",
-                "Understanding variables in Java",
-                "var_java_vid.mp4",
-                R.raw.var_java_vid);
+                "Understanding variables in Java");
                 
             insertCourseSection(db, javaCourseId,
                 "Data Types in Java",
-                "Learn about different data types in Java",
-                "data_java_vid.mp4",
-                R.raw.data_java_vid);
+                "Learn about different data types in Java");
                 
             insertCourseSection(db, javaCourseId,
                 "Using the Scanner Class in Java",
-                "Understanding Scanner class for input",
-                "scanner_java_vid.mp4",
-                R.raw.scanner_java_vid);
+                "Understanding Scanner class for input");
                 
             insertCourseSection(db, javaCourseId,
                 "Reading Keyboard Input in Java",
-                "Learn how to read keyboard input",
-                "read_java_vid.mp4",
-                R.raw.read_java_vid);
+                "Learn how to read keyboard input");
                 
             insertCourseSection(db, javaCourseId,
                 "Literals in Java",
-                "Understanding literals in Java",
-                "let_java_vid.mp4",
-                R.raw.let_java_vid);
+                "Understanding literals in Java");
         }
 
         // Python Section
@@ -339,9 +284,7 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (pythonCourseId != -1) {
             insertCourseSection(db, pythonCourseId,
                 "Python for Beginners: One-Shot Tutorial",
-                "Complete Python programming tutorial",
-                "python_vid.mp4",
-                R.raw.python_vid);
+                "Complete Python programming tutorial");
         }
 
         // Web Development Sections
@@ -349,45 +292,31 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (webCourseId != -1) {
             insertCourseSection(db, webCourseId,
                 "Introduction to Web Development",
-                "Basic concepts of web development",
-                "intro_web_vid.mp4",
-                R.raw.intro_web_vid);
+                "Basic concepts of web development");
                 
             insertCourseSection(db, webCourseId,
                 "What is HTML?",
-                "Understanding HTML basics",
-                "html_vid.mp4",
-                R.raw.html_vid);
+                "Understanding HTML basics");
                 
             insertCourseSection(db, webCourseId,
                 "CSS Properties Overview",
-                "Learn about CSS properties",
-                "pro_css_vid.mp4",
-                R.raw.pro_css_vid);
+                "Learn about CSS properties");
                 
             insertCourseSection(db, webCourseId,
                 "Understanding the CSS Box Model",
-                "Learn about CSS box model",
-                "box_css_vid.mp4",
-                R.raw.box_css_vid);
+                "Learn about CSS box model");
                 
             insertCourseSection(db, webCourseId,
                 "What is Responsiveness in Web Design?",
-                "Understanding responsive design",
-                "res_css_vid.mp4",
-                R.raw.res_css_vid);
+                "Understanding responsive design");
                 
             insertCourseSection(db, webCourseId,
                 "CSS Flexbox Layout",
-                "Learn about CSS flexbox",
-                "flexbox_css_vid.mp4",
-                R.raw.flexbox_css_vid);
+                "Learn about CSS flexbox");
                 
             insertCourseSection(db, webCourseId,
                 "Creating Animations with CSS",
-                "Learn CSS animations",
-                "anim_css_vid.mp4",
-                R.raw.anim_css_vid);
+                "Learn CSS animations");
         }
 
         // C++ Section
@@ -395,9 +324,7 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (cppCourseId != -1) {
             insertCourseSection(db, cppCourseId,
                 "C++ One-Shot Tutorial",
-                "Complete C++ programming tutorial",
-                "cpp_vid.mp4",
-                R.raw.cpp_vid);
+                "Complete C++ programming tutorial");
         }
 
         // AI Sections
@@ -405,21 +332,15 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (aiCourseId != -1) {
             insertCourseSection(db, aiCourseId,
                 "Introduction to AI",
-                "Basic concepts of AI",
-                "ai_vid.mp4",
-                R.raw.ai_vid);
+                "Basic concepts of AI");
                 
             insertCourseSection(db, aiCourseId,
                 "What is Artificial Intelligence?",
-                "Understanding AI fundamentals",
-                "a_i_vid.mp4",
-                R.raw.a_i_vid);
+                "Understanding AI fundamentals");
                 
             insertCourseSection(db, aiCourseId,
                 "Explanation of AI Concepts",
-                "Detailed explanation of AI concepts",
-                "exp_ai_vid.mp4",
-                R.raw.exp_ai_vid);
+                "Detailed explanation of AI concepts");
         }
 
         // ML Sections
@@ -427,15 +348,11 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         if (mlCourseId != -1) {
             insertCourseSection(db, mlCourseId,
                 "Introduction to Machine Learning",
-                "Basic concepts of Machine Learning",
-                "ml_vid.mp4",
-                R.raw.ml_vid);
+                "Basic concepts of Machine Learning");
                 
             insertCourseSection(db, mlCourseId,
                 "AI vs. ML vs. Deep Learning: Key Differences",
-                "Understanding the differences between AI, ML, and Deep Learning",
-                "ai_ml_dl_vid.mp4",
-                R.raw.ai_ml_dl_vid);
+                "Understanding the differences between AI, ML, and Deep Learning");
         }
     }
 
@@ -455,13 +372,11 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
     }
 
     private void insertCourseSection(SQLiteDatabase db, long courseId, 
-        String title, String description, String videoFile, int videoResource) {
+        String title, String description) {
         ContentValues values = new ContentValues();
         values.put(COLUMN_COURSE_ID, courseId);
         values.put(COLUMN_TITLE, title);
         values.put(COLUMN_DESCRIPTION, description);
-        values.put(COLUMN_VIDEO_FILE, videoFile);
-        values.put(COLUMN_VIDEO_RESOURCE, videoResource);
         db.insert(TABLE_COURSE_SECTIONS, null, values);
     }
 
@@ -705,9 +620,7 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
                     do {
                         sections.add(new CourseSection(
                             cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TITLE)),
-                            cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESCRIPTION)),
-                            cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_VIDEO_FILE)),
-                            cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_VIDEO_RESOURCE))
+                            cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESCRIPTION))
                         ));
                     } while (cursor.moveToNext());
                 }
@@ -720,127 +633,99 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
         return sections;
     }
 
-    // Update video progress
-    public void updateVideoProgress(String videoId, String userEmail, float progress, long position) {
-        SQLiteDatabase db = null;
-        try {
-            db = this.getWritableDatabase();
-            ContentValues values = new ContentValues();
-            values.put(COLUMN_PROGRESS, progress);
-            values.put(COLUMN_LAST_POSITION, position);
-            values.put(COLUMN_IS_COMPLETED, progress >= 95 ? 1 : 0);
 
-            // Try to update existing record
-            String whereClause = COLUMN_VIDEO_ID + "=? AND " + COLUMN_USER_EMAIL + "=?";
-            String[] whereArgs = {videoId, userEmail};
-            int updated = db.update(TABLE_VIDEO_PROGRESS, values, whereClause, whereArgs);
-
-            // If no record exists, insert new one
-            if (updated == 0) {
-                values.put(COLUMN_VIDEO_ID, videoId);
-                values.put(COLUMN_USER_EMAIL, userEmail);
-                db.insert(TABLE_VIDEO_PROGRESS, null, values);
-            }
-        } finally {
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-        }
-    }
-
-    // Get video progress
-    public float getVideoProgress(String videoId, String userEmail) {
-        SQLiteDatabase db = null;
-        Cursor cursor = null;
-        try {
-            db = this.getReadableDatabase();
-            String[] columns = {COLUMN_PROGRESS};
-            String selection = COLUMN_VIDEO_ID + "=? AND " + COLUMN_USER_EMAIL + "=?";
-            String[] selectionArgs = {videoId, userEmail};
-            
-            cursor = db.query(TABLE_VIDEO_PROGRESS, columns, selection, selectionArgs, null, null, null);
-            
-            if (cursor != null && cursor.moveToFirst()) {
-                return cursor.getFloat(cursor.getColumnIndexOrThrow(COLUMN_PROGRESS));
-            }
-            return 0f;
-        } finally {
-            if (cursor != null) cursor.close();
-            if (db != null) db.close();
-        }
-    }
-
-    // Check if video is completed
-    public boolean isVideoCompleted(String videoId, String userEmail) {
-        SQLiteDatabase db = null;
-        Cursor cursor = null;
-        try {
-            db = this.getReadableDatabase();
-            String[] columns = {COLUMN_IS_COMPLETED};
-            String selection = COLUMN_VIDEO_ID + "=? AND " + COLUMN_USER_EMAIL + "=?";
-            String[] selectionArgs = {videoId, userEmail};
-            
-            cursor = db.query(TABLE_VIDEO_PROGRESS, columns, selection, selectionArgs, null, null, null);
-            
-            if (cursor != null && cursor.moveToFirst()) {
-                return cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_IS_COMPLETED)) == 1;
-            }
-            return false;
-        } finally {
-            if (cursor != null) cursor.close();
-            if (db != null) db.close();
-        }
-    }
-
-    // Get last video position
-    public long getLastVideoPosition(String videoId, String userEmail) {
-        SQLiteDatabase db = null;
-        Cursor cursor = null;
-        try {
-            db = this.getReadableDatabase();
-            String[] columns = {COLUMN_LAST_POSITION};
-            String selection = COLUMN_VIDEO_ID + "=? AND " + COLUMN_USER_EMAIL + "=?";
-            String[] selectionArgs = {videoId, userEmail};
-            
-            cursor = db.query(TABLE_VIDEO_PROGRESS, columns, selection, selectionArgs, null, null, null);
-            
-            if (cursor != null && cursor.moveToFirst()) {
-                return cursor.getLong(cursor.getColumnIndexOrThrow(COLUMN_LAST_POSITION));
-            }
-            return 0L;
-        } finally {
-            if (cursor != null) cursor.close();
-            if (db != null) db.close();
-        }
-    }
-
-    public void createVideoProgressTable() {
-        SQLiteDatabase db = null;
-        try {
-            db = this.getWritableDatabase();
-            String CREATE_VIDEO_PROGRESS_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_VIDEO_PROGRESS + "("
-                    + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                    + COLUMN_VIDEO_ID + " TEXT,"
-                    + COLUMN_USER_EMAIL + " TEXT,"
-                    + COLUMN_PROGRESS + " FLOAT,"
-                    + COLUMN_IS_COMPLETED + " INTEGER DEFAULT 0,"
-                    + COLUMN_LAST_POSITION + " LONG,"
-                    + "UNIQUE(" + COLUMN_VIDEO_ID + ", " + COLUMN_USER_EMAIL + ")"
-                    + ")";
-            db.execSQL(CREATE_VIDEO_PROGRESS_TABLE);
-            Log.d(TAG, "Video progress table created successfully");
-        } catch (Exception e) {
-            Log.e(TAG, "Error creating video progress table", e);
-        } finally {
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-        }
-    }
 
     @Override
     public void close() {
         super.close();
+    }
+
+    // ======================== BOOKMARKS ========================
+
+    public void toggleBookmark(String userEmail, int courseId) {
+        SQLiteDatabase db = null;
+        try {
+            db = this.getWritableDatabase();
+            if (isBookmarked(db, userEmail, courseId)) {
+                db.delete(TABLE_BOOKMARKS,
+                    COLUMN_USER_EMAIL + "=? AND " + COLUMN_COURSE_ID + "=?",
+                    new String[]{userEmail, String.valueOf(courseId)});
+            } else {
+                ContentValues values = new ContentValues();
+                values.put(COLUMN_USER_EMAIL, userEmail);
+                values.put(COLUMN_COURSE_ID, courseId);
+                db.insert(TABLE_BOOKMARKS, null, values);
+            }
+        } finally {
+            if (db != null && db.isOpen()) db.close();
+        }
+    }
+
+    private boolean isBookmarked(SQLiteDatabase db, String userEmail, int courseId) {
+        Cursor cursor = null;
+        try {
+            cursor = db.query(TABLE_BOOKMARKS, new String[]{COLUMN_ID},
+                COLUMN_USER_EMAIL + "=? AND " + COLUMN_COURSE_ID + "=?",
+                new String[]{userEmail, String.valueOf(courseId)},
+                null, null, null);
+            return cursor != null && cursor.getCount() > 0;
+        } finally {
+            if (cursor != null) cursor.close();
+        }
+    }
+
+    public boolean isBookmarked(String userEmail, int courseId) {
+        SQLiteDatabase db = null;
+        try {
+            db = this.getReadableDatabase();
+            return isBookmarked(db, userEmail, courseId);
+        } finally {
+            if (db != null && db.isOpen()) db.close();
+        }
+    }
+
+    // ======================== COURSE PROGRESS ========================
+
+    public int getTotalSections(String courseTitle) {
+        SQLiteDatabase db = null;
+        Cursor cursor = null;
+        try {
+            db = this.getReadableDatabase();
+            long courseId = getCourseId(db, courseTitle);
+            if (courseId == -1) return 0;
+            cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_COURSE_SECTIONS
+                + " WHERE " + COLUMN_COURSE_ID + "=?", new String[]{String.valueOf(courseId)});
+            if (cursor != null && cursor.moveToFirst()) return cursor.getInt(0);
+            return 0;
+        } finally {
+            if (cursor != null) cursor.close();
+            if (db != null) db.close();
+        }
+    }
+
+
+    private List<CourseSection> getCourseSectionsInternal(SQLiteDatabase db, String courseTitle) {
+        List<CourseSection> sections = new ArrayList<>();
+        Cursor cursor = null;
+        try {
+            long courseId = getCourseId(db, courseTitle);
+            if (courseId != -1) {
+                cursor = db.query(TABLE_COURSE_SECTIONS, null,
+                    COLUMN_COURSE_ID + "=?", new String[]{String.valueOf(courseId)},
+                    null, null, null);
+                if (cursor != null && cursor.moveToFirst()) {
+                    do {
+                        sections.add(new CourseSection(
+                            cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_TITLE)),
+                            cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESCRIPTION))
+                        ));
+                    } while (cursor.moveToNext());
+                }
+            }
+        } finally {
+            if (cursor != null) cursor.close();
+        }
+        return sections;
     }
 
     public String[] getUserDetails(String email) {

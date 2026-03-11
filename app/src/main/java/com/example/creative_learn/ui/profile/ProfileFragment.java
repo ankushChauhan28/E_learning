@@ -24,6 +24,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.example.creative_learn.MainActivity;
 import com.example.creative_learn.R;
 import com.example.creative_learn.database.DatabaseHelper;
 import com.example.creative_learn.utils.SessionManager;
@@ -165,21 +166,26 @@ public class ProfileFragment extends Fragment {
     }
 
     private void saveProfileImage(Bitmap photo) {
-        // Convert bitmap to string or save to internal storage
-        String imageString = convertBitmapToString(photo);
-        if (databaseHelper.updateProfileImage(currentUserEmail, imageString)) {
-            Toast.makeText(requireContext(), "Profile picture updated", 
-                    Toast.LENGTH_SHORT).show();
-        } else {
-            Toast.makeText(requireContext(), "Failed to update profile picture", 
-                    Toast.LENGTH_SHORT).show();
-        }
-    }
+        String savedImagePath = com.example.creative_learn.utils.ImageHelper.saveProfileImage(requireContext(), photo);
+        
+        if (savedImagePath != null) {
+            // First check if user had an old image and delete it to save space
+            String oldImagePath = databaseHelper.getProfileImage(currentUserEmail);
+            if (oldImagePath != null && !oldImagePath.isEmpty()) {
+                com.example.creative_learn.utils.ImageHelper.deleteOldProfileImage(requireContext(), oldImagePath);
+            }
 
-    private String convertBitmapToString(Bitmap bitmap) {
-        // Implement bitmap to string conversion (Base64 or file path)
-        // Return the string representation
-        return ""; // Implement this method based on your storage strategy
+            if (databaseHelper.updateProfileImage(currentUserEmail, savedImagePath)) {
+                Toast.makeText(requireContext(), "Profile picture updated", Toast.LENGTH_SHORT).show();
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).updateNavHeader();
+                }
+            } else {
+                Toast.makeText(requireContext(), "Failed to save profile picture to database", Toast.LENGTH_SHORT).show();
+            }
+        } else {
+            Toast.makeText(requireContext(), "Failed to save profile picture locally", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void loadUserData() {
@@ -189,6 +195,15 @@ public class ProfileFragment extends Fragment {
             nameText.setText(userDetails[0]);  // Name
             emailText.setText(currentUserEmail);
             phoneText.setText(userDetails[1]);  // Phone
+        }
+
+        // Load Profile Image
+        String imagePath = databaseHelper.getProfileImage(currentUserEmail);
+        if (imagePath != null && !imagePath.isEmpty()) {
+            Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(imagePath);
+            if (bitmap != null) {
+                profileImage.setImageBitmap(bitmap);
+            }
         }
     }
 
@@ -208,6 +223,9 @@ public class ProfileFragment extends Fragment {
                 if (databaseHelper.updateUserName(currentUserEmail, newName)) {
                     nameText.setText(newName);
                     Toast.makeText(requireContext(), "Name updated successfully", Toast.LENGTH_SHORT).show();
+                    if (getActivity() instanceof MainActivity) {
+                        ((MainActivity) getActivity()).updateNavHeader();
+                    }
                 } else {
                     Toast.makeText(requireContext(), "Failed to update name", Toast.LENGTH_SHORT).show();
                 }

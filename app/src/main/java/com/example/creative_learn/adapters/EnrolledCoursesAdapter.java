@@ -69,9 +69,11 @@ public class EnrolledCoursesAdapter extends RecyclerView.Adapter<EnrolledCourses
 
         void bind(Course course) {
             titleText.setText(course.getTitle());
-            thumbnailImage.setImageResource(course.getThumbnailResId());
-            courseProgress.setText(String.format("Progress: %d%%", course.getProgress()));
-            progressBar.setProgress(course.getProgress());
+            com.bumptech.glide.Glide.with(itemView.getContext())
+                .load(course.getThumbnailResId())
+                .into(thumbnailImage);
+            courseProgress.setText(String.format("Progress: %d%%", course.getProgressPercent()));
+            progressBar.setProgress(course.getProgressPercent());
         }
     }
 } 

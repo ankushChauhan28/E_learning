@@ -11,14 +11,14 @@
     <string name="theme_dark">Dark Mode</string>
     <string name="theme_system">System Default</string>
     <string name="about_us">About Us</string>
-    <string name="about_us_content">We are dedicated to making learning accessible, flexible, and engaging for everyone. Our e-learning platform offers a wide range of courses designed for learners at all levels. With interactive lessons, expert instructors, and personalized learning paths, we aim to empower individuals to achieve their educational and professional goals.</string>
-    <string name="about_us_join">Join us and turn learning into a rewarding journey!</string>
+    <string name="about_us_content">Our platform is designed to help BCA students learn Computer Science subjects easily. We provide study materials, programming tutorials, and helpful resources to support students in their academic journey.\n\nOur goal is to make learning simple, clear, and useful for every BCA student.</string>
+    <string name="about_us_join">Learn. Practice. Succeed. \uD83C\uDF93\uD83D\uDCBB</string>
     <string name="support_title">Support</string>
     <string name="contact_support">Contact Support</string>
     <string name="submit_feedback">Submit Feedback</string>
     <string name="faq_help">FAQ/Help Center</string>
     <string name="contact_info">Contact Information</string>
-    <string name="email_support">Email: support@creativelearn.com</string>
-    <string name="phone_support">Phone: +1-800-123-4567</string>
+    <string name="email_support">Email: ankushchauhan.in@gmail.com</string>
+    <string name="phone_support">Phone: +91 8218204458</string>
     <string name="hours_support">Hours: Monday-Friday, 9:00 AM - 6:00 PM</string>
 </resources>

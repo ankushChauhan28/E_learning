@@ -26,20 +26,26 @@ public class AboutFragment extends Fragment {
     }
 
     private void setupButtons(View root) {
-        Button contactSupportButton = root.findViewById(R.id.contactSupportButton);
+        Button contactEmailButton = root.findViewById(R.id.contactEmailButton);
+        Button contactPhoneButton = root.findViewById(R.id.contactPhoneButton);
         Button submitFeedbackButton = root.findViewById(R.id.submitFeedbackButton);
-        Button faqButton = root.findViewById(R.id.faqButton);
 
-        contactSupportButton.setOnClickListener(v -> showContactSupport());
+        contactEmailButton.setOnClickListener(v -> showEmailSupport());
+        contactPhoneButton.setOnClickListener(v -> showPhoneSupport());
         submitFeedbackButton.setOnClickListener(v -> showFeedbackDialog());
-        faqButton.setOnClickListener(v -> openFAQ());
     }
 
-    private void showContactSupport() {
+    private void showEmailSupport() {
         Intent intent = new Intent(Intent.ACTION_SENDTO);
-        intent.setData(Uri.parse("mailto:support@creativelearn.com"));
+        intent.setData(Uri.parse("mailto:ankushchauhan.in@gmail.com"));
         intent.putExtra(Intent.EXTRA_SUBJECT, "Support Request");
         startActivity(Intent.createChooser(intent, "Send Email"));
+    }
+
+    private void showPhoneSupport() {
+        Intent intent = new Intent(Intent.ACTION_DIAL);
+        intent.setData(Uri.parse("tel:+918218204458"));
+        startActivity(intent);
     }
 
     private void showFeedbackDialog() {
@@ -68,12 +74,5 @@ public class AboutFragment extends Fragment {
         intent.setData(Uri.parse("mailto:feedback@creativelearn.com"));
         intent.putExtra(Intent.EXTRA_SUBJECT, subject);
         startActivity(Intent.createChooser(intent, "Send Feedback"));
-    }
-
-    private void openFAQ() {
-        // Replace with your actual FAQ URL
-        String faqUrl = "https://creativelearn.com/faq";
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(faqUrl));
-        startActivity(intent);
     }
 } 
