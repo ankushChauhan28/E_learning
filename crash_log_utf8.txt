@@ -1,0 +1,102 @@
+﻿--------- beginning of main
+03-11 11:22:19.416  1089  1177 W gps_controlller: mnld_gps_lp_mode_sync: set ap aiding config 
+03-11 11:22:19.416  1089  1177 W gps_controlller: mnld_gps_lp_mode_sync: set aiding config success, scp_aiding_config:7, ap_tracking_aiding_config:15
+03-11 11:22:19.418   527  7935 W libc    : Access denied finding property "suspend.debug.wakestats_log.enabled"
+--------- beginning of system
+03-11 11:22:19.423  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{1d7a1e4 com.google.android.gms.chimera.PersistentDirectBootAwareApiService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.PersistentDirectBootAwareApiService];Reason[target system app];Comments[]
+03-11 11:22:19.428  1635  3061 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{5fef6a4 com.google.android.location.internal.server.GoogleLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService];Reason[target system app];Comments[]
+03-11 11:22:19.434  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{80c5b44 com.google.android.gms.chimera.GmsApiService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.GmsApiService];Reason[target system app];Comments[]
+03-11 11:22:19.443 17545 24263 W ConsentManagerApiServic: Consent Manager API is not enabled. [CONTEXT service_id=460 ]
+03-11 11:22:19.450 19601 19680 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+03-11 11:22:19.454 19601 20868 W SystemServiceRegistry: No service published for: wifirtt
+03-11 11:22:19.510 21511 21511 I perf_ko_ctrl: enable  module name none
+03-11 11:22:19.523  2157  2163 W System  : A resource failed to call AbstractCursor.close. 
+03-11 11:22:19.523  2157  2163 W System  : A resource failed to call AbstractCursor.close. 
+03-11 11:22:19.523  2157  2163 W System  : A resource failed to call AbstractCursor.close. 
+03-11 11:22:19.523  2157  2163 W System  : A resource failed to call AbstractCursor.close. 
+03-11 11:22:19.530 21512 21512 I perf_ko_ctrl: disable  module name none
+03-11 11:22:19.551 21513 21513 I perf_ko_ctrl: operate_param:(null),disable module name:, enbale  module name:
+03-11 11:22:19.574 21514 21514 I perf_ko_ctrl: no param found, nothing to do!
+03-11 11:22:19.596 21515 21515 I perf_ko_ctrl: param wait...
+03-11 11:22:19.680  1089 21501 W MNLD    : mnld_request_MD_tsx_data_sync: repeat request MD tsx data, donot request agian!do return
+03-11 11:22:19.682  1089  1180 W mtknav  : mnld_mtknav_download: mtknav has been downloaded today
+03-11 11:22:19.683  1089  1198 W MNLD    : main_event_hdlr: mtknav download finsh before GPS start done
+03-11 11:22:19.764  1089  1198 W MNLD    : main_event_hdlr: GPS2MAIN_EVENT_START_DONE  is_assist_req=0
+03-11 11:22:19.764  1089  1198 W MNLD    : mnld_fsm: mnld_fsm() state=[STARTING] event=[START_DONE], user=0x00000001
+03-11 11:22:19.765  1089 21501 W MNLD    : mnld_request_MD_time_sync: repeat request MD time, alread receive ack from MD
+03-11 11:22:19.769   801   879 E android.hardware.gnss-service.mediatek: gpsinf_inject_best_location: flags:51, speed:0.000000, bearing:0.000000, h_accuracy:100.000000, v_accuracy:100.000000, s_accuracy:0.000000, b_accuracy:0.000000, timestamp:-613467401 
+03-11 11:22:19.768  2171  2171 I CommonSarReceiver: RFSolution onStarted
+03-11 11:22:19.769  2171  2171 I TctSarReduce: CommonSarReceiver.onReceive - action=com.mediatek.settings.ACTION_GNSS_CALLBACK
+03-11 11:22:19.769  1089  1198 E mnl2hal : hal2mnl_hdlr: HAL2MNL_GPS_INJECT_BEST_LOCATION h_accuracy:100.000000, timestamp:-613467401 
+03-11 11:22:19.772  1635  1693 I GnssLocationProvider: GNSS HAL Requesting location updates from network provider for 10000 millis.
+03-11 11:22:19.784  1635  3061 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{5fef6a4 com.google.android.location.internal.server.GoogleLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService];Reason[target system app];Comments[]
+03-11 11:22:19.791   801   879 E android.hardware.gnss-service.mediatek: gpsinf_inject_best_location: flags:51, speed:0.000000, bearing:0.000000, h_accuracy:100.000000, v_accuracy:100.000000, s_accuracy:0.000000, b_accuracy:0.000000, timestamp:-613153461 
+03-11 11:22:19.792  1089  1198 E mnl2hal : hal2mnl_hdlr: HAL2MNL_GPS_INJECT_BEST_LOCATION h_accuracy:100.000000, timestamp:-613153461 
+03-11 11:22:19.802  1635  3061 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{5fef6a4 com.google.android.location.internal.server.GoogleLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService];Reason[target system app];Comments[]
+03-11 11:22:20.111  9419 21492 W adbd    : timed out while waiting for FUNCTIONFS_BIND, trying again
+03-11 11:22:20.111  9419 21492 I adbd    : UsbFfs: connection terminated: monitor thread finished
+03-11 11:22:20.123   782  1069 I netd    : tetherGetStats() -> {[TetherStatsParcel{iface: wlan0, rxBytes: 5270091, rxPackets: 8612, txBytes: 8434695, txPackets: 9562, ifIndex: 0}]} <2.60ms>
+03-11 11:22:20.147  9419  9425 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+03-11 11:22:20.359  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{1d7a1e4 com.google.android.gms.chimera.PersistentDirectBootAwareApiService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.PersistentDirectBootAwareApiService];Reason[target system app];Comments[]
+03-11 11:22:20.661   782  1069 I netd    : interfaceGetCfg(wlan0) -> {InterfaceConfigurationParcel{ifName: wlan0, hwAddr: 8e:97:dd:25:71:18, ipv4Addr: 192.168.31.198, prefixLength: 24, flags: [up, broadcast, running, multicast]}} <0.51ms>
+03-11 11:22:20.668 31659  7828 I WifiScanner: onFullResults
+03-11 11:22:20.668 19601 20305 I WifiScanner: onFullResults
+03-11 11:22:20.669 19601 21696 I WifiScanner: onFullResults
+03-11 11:22:20.675 24176 24176 I WifiHAL : feature_set=0x8488141a
+03-11 11:22:20.686 19601 20868 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+03-11 11:22:20.698  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{8b02eff com.google.android.gms.chimera.PersistentIntentOperationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.PersistentIntentOperationService];Reason[target system app];Comments[]
+03-11 11:22:20.704  1635  4863 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{fc59227 com.google.android.location.internal.PendingIntentCallbackService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.PendingIntentCallbackService];Reason[target system app];Comments[]
+03-11 11:22:20.706   801   879 E android.hardware.gnss-service.mediatek: gpsinf_inject_best_location: flags:51, speed:0.000000, bearing:0.000000, h_accuracy:22.889999, v_accuracy:1.048252, s_accuracy:0.000000, b_accuracy:0.000000, timestamp:-613151596 
+03-11 11:22:20.706  1089  1198 E mnl2hal : hal2mnl_hdlr: HAL2MNL_GPS_INJECT_BEST_LOCATION h_accuracy:22.889999, timestamp:-613151596 
+03-11 11:22:20.715  1635  4274 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{fc59227 com.google.android.location.internal.PendingIntentCallbackService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.PendingIntentCallbackService];Reason[target system app];Comments[]
+03-11 11:22:20.720  1635  4497 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{8b02eff com.google.android.gms.chimera.PersistentIntentOperationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.PersistentIntentOperationService];Reason[target system app];Comments[]
+03-11 11:22:20.723  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{70ead0b com.google.android.gms.semanticlocation.service.SemanticLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.semanticlocation.service.SemanticLocationService];Reason[target system app];Comments[]
+03-11 11:22:20.723 19601 19671 I FusedLocation: (REDACTED) location delivery to %s blocked - too close
+03-11 11:22:20.724 19601 19671 I FusedLocation: (REDACTED) location delivery to %s blocked - too close
+03-11 11:22:20.729  1635  4497 E AppOps  : attributionTag DeviceIdleController not declared in manifest of android
+03-11 11:22:20.736  1635  3276 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{8b02eff com.google.android.gms.chimera.PersistentIntentOperationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.PersistentIntentOperationService];Reason[target system app];Comments[]
+03-11 11:22:20.736 17545 24263 W ConsentManagerApiServic: Consent Manager API is not enabled. [CONTEXT service_id=460 ]
+03-11 11:22:20.738  1635  4274 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{70ead0b com.google.android.gms.semanticlocation.service.SemanticLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.semanticlocation.service.SemanticLocationService];Reason[target system app];Comments[]
+03-11 11:22:20.741  1635  1693 E AppOps  : attributionTag DeviceIdleController not declared in manifest of android
+03-11 11:22:20.745 17545 24263 W ConsentManagerApiServic: Consent Manager API is not enabled. [CONTEXT service_id=460 ]
+03-11 11:22:20.749 19601 14691 I FusedLocation: (REDACTED) stationary throttling engaged @%s
+03-11 11:22:20.750  1635  1816 I Power_AppPowerActAnalysis_GpsState: GPS_END uid:10152 time:1400 total:81984
+03-11 11:22:20.753 19601 20437 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+03-11 11:22:20.753  1635  3276 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{21e2c56 com.google.android.gms.auth.GetToken}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.auth.GetToken];Reason[target system app];Comments[]
+03-11 11:22:20.755  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{5fef6a4 com.google.android.location.internal.server.GoogleLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService];Reason[target system app];Comments[]
+03-11 11:22:20.759  1635  4497 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{5fef6a4 com.google.android.location.internal.server.GoogleLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService];Reason[target system app];Comments[]
+03-11 11:22:20.762  1635  3061 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{5fef6a4 com.google.android.location.internal.server.GoogleLocationService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService];Reason[target system app];Comments[]
+03-11 11:22:20.774  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{80c5b44 com.google.android.gms.chimera.GmsApiService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.GmsApiService];Reason[target system app];Comments[]
+03-11 11:22:20.783  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{80c5b44 com.google.android.gms.chimera.GmsApiService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.GmsApiService];Reason[target system app];Comments[]
+03-11 11:22:20.787  1635  3061 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{1d7a1e4 com.google.android.gms.chimera.PersistentDirectBootAwareApiService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.PersistentDirectBootAwareApiService];Reason[target system app];Comments[]
+03-11 11:22:20.830  1635  3061 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{721db48 com.google.android.location.reporting.service.ReportingAndroidService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.location.reporting.service.ReportingAndroidService];Reason[target system app];Comments[]
+03-11 11:22:20.845 17545 18508 I LocationHistory: (REDACTED) [SqliteTransientDB] I/O operation %s succeeded.
+03-11 11:22:20.849 19601 20130 I TFLite-in-PlayServices: Created interpreter.
+03-11 11:22:20.871 19601 20130 I TFLite-in-PlayServices: Created interpreter.
+03-11 11:22:20.880 19601 20130 I SemanticLocation: (REDACTED) [Inferrer] %s%s
+03-11 11:22:20.987 19601 20130 I TFLite-in-PlayServices: Created interpreter.
+03-11 11:22:21.004 19601 20130 I TFLite-in-PlayServices: Created interpreter.
+03-11 11:22:21.012 19601 20130 I SemanticLocation: (REDACTED) [Inferrer] %s%s
+03-11 11:22:21.133   782  1069 I netd    : tetherGetStats() -> {[TetherStatsParcel{iface: wlan0, rxBytes: 5270091, rxPackets: 8612, txBytes: 8434695, txPackets: 9562, ifIndex: 0}]} <3.62ms>
+03-11 11:22:21.152  9419 21518 W adbd    : timed out while waiting for FUNCTIONFS_BIND, trying again
+03-11 11:22:21.152  9419 21518 I adbd    : UsbFfs: connection terminated: monitor thread finished
+03-11 11:22:21.212  9419  9425 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+03-11 11:22:21.824  1635  1677 W AppBootManager: [ AppBootManagerService ] ==> Type[TYPE_SERVICE];Result[true];Target[ServiceInfo{1d7a1e4 com.google.android.gms.chimera.PersistentDirectBootAwareApiService}];Caller[com.google.android.gms];Component[com.google.android.gms/com.google.android.gms.chimera.PersistentDirectBootAwareApiService];Reason[target system app];Comments[]
+03-11 11:22:22.143   782  1069 I netd    : tetherGetStats() -> {[TetherStatsParcel{iface: wlan0, rxBytes: 5270091, rxPackets: 8612, txBytes: 8434695, txPackets: 9562, ifIndex: 0}]} <3.73ms>
+03-11 11:22:22.218  9419 21524 W adbd    : timed out while waiting for FUNCTIONFS_BIND, trying again
+03-11 11:22:22.218  9419 21524 I adbd    : UsbFfs: connection terminated: monitor thread finished
+03-11 11:22:22.296  9419  9425 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+03-11 11:22:22.808  1984  2029 I TGuardMemoryManagerMemoryInfoManager: com.example.creative_learn avgPss is 73218  predictSize is 73218
+03-11 11:22:22.809  1984  2029 I TGuardMemoryManagerMemoryStrategy:  reduce need as pss update latency lost:71348
+03-11 11:22:22.809  1984  2029 I TGuardMemoryManagerMemoryStrategy: unit(kb),need=1870,lost=71348,swapFree=2314460,memAvail=2366176,WarningThreshold=810895
+03-11 11:22:23.157   782  1069 I netd    : tetherGetStats() -> {[TetherStatsParcel{iface: wlan0, rxBytes: 5270091, rxPackets: 8612, txBytes: 8434695, txPackets: 9562, ifIndex: 0}]} <1.90ms>
+03-11 11:22:23.301  9419 21526 W adbd    : timed out while waiting for FUNCTIONFS_BIND, trying again
+03-11 11:22:23.302  9419 21526 I adbd    : UsbFfs: connection terminated: monitor thread finished
+03-11 11:22:23.359  9419  9425 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+03-11 11:22:23.406  1635  1816 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+03-11 11:22:23.407  1635  1816 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10153, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1000, oldMode = allow
+03-11 11:22:23.408  1635  1816 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1000, oldMode = allow
+03-11 11:22:23.409  1635  1816 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1000, oldMode = allow
+03-11 11:22:23.410  1635  1816 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1000, oldMode = allow
+03-11 11:22:23.410  1635  1816 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1000, oldMode = allow
+03-11 11:22:23.410  1635  1816 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1000, oldMode = allow

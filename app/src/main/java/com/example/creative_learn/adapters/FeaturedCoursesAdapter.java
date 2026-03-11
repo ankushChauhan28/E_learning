@@ -68,7 +68,9 @@ public class FeaturedCoursesAdapter extends RecyclerView.Adapter<FeaturedCourses
         void bind(Course course) {
             courseTitle.setText(course.getTitle());
             courseDescription.setText(course.getDescription());
-            courseImage.setImageResource(R.drawable.ic_courses);
+            com.bumptech.glide.Glide.with(itemView.getContext())
+                .load(R.drawable.ic_courses)
+                .into(courseImage);
         }
     }
 } 

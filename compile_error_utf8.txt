@@ -1,0 +1,135 @@
+﻿> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac FAILED
+Java compiler version 23 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+.\gradlew.bat : 
+warning: [options] 
+source value 8 is 
+obsolete and will be 
+removed in a future 
+release
+At line:1 char:1
++ .\gradlew.bat compile
+DebugJavaWithJavac > 
+compile_error_2.txt 
+2>&1; c ...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (warning: [opt   
+ io... future relea    
+se:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+warning: [options] 
+target value 8 is 
+obsolete and will be 
+removed in a future 
+release
+warning: [options] To 
+suppress warnings 
+about obsolete 
+options, use 
+-Xlint:-options.
+C:\Users\mk233\StudioPr
+ojects\E_learning\app\s
+rc\main\java\com\exampl
+e\creative_learn\MainAc
+tivity.java:46: error: 
+cannot find symbol
+        navigationView 
+= findViewById(R.id.nav
+_view);
+        ^
+  symbol:   variable 
+navigationView
+  location: class 
+MainActivity
+C:\Users\mk233\StudioPr
+ojects\E_learning\app\s
+rc\main\java\com\exampl
+e\creative_learn\MainAc
+tivity.java:74: error: 
+cannot find symbol
+            NavigationU
+I.setupWithNavControlle
+r(navigationView, 
+navController);
+                       
+                       
+  ^
+  symbol:   variable 
+navigationView
+  location: class 
+MainActivity
+C:\Users\mk233\StudioPr
+ojects\E_learning\app\s
+rc\main\java\com\exampl
+e\creative_learn\MainAc
+tivity.java:77: error: 
+cannot find symbol
+            navigationV
+iew.setNavigationItemSe
+lectedListener(item -> 
+{
+            ^
+  symbol:   variable 
+navigationView
+  location: class 
+MainActivity
+Note: Some input files 
+use or override a 
+deprecated API.
+Note: Recompile with 
+-Xlint:deprecation for 
+details.
+3 errors
+3 warnings
+
+FAILURE: Build failed 
+with an exception.
+
+* What went wrong:
+Execution failed for 
+task ':app:compileDebug
+JavaWithJavac'.
+> Compilation failed; 
+see the compiler error 
+output for details.
+
+* Try:
+> Run with --info 
+option to get more log 
+output.
+> Run with --scan to 
+get full insights.
+
+BUILD FAILED in 2s
+16 actionable tasks: 1 executed, 15 up-to-date

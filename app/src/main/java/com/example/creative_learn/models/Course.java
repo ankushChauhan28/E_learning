@@ -6,7 +6,9 @@ public class Course {
     private String description;
     private String url;
     private int thumbnailResId;
-    private int progress;
+    private int completedLessons;
+    private int totalLessons;
+    private boolean bookmarked;
 
     public Course(int id, String title, String description, String url, int thumbnailResId) {
         this.id = id;
@@ -14,16 +16,9 @@ public class Course {
         this.description = description;
         this.url = url;
         this.thumbnailResId = thumbnailResId;
-        this.progress = 0;
-    }
-
-    public Course(int id, String title, String description, String url, int thumbnailResId, int progress) {
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.url = url;
-        this.thumbnailResId = thumbnailResId;
-        this.progress = progress;
+        this.completedLessons = 0;
+        this.totalLessons = 0;
+        this.bookmarked = false;
     }
 
     public int getId() { return id; }
@@ -31,6 +26,18 @@ public class Course {
     public String getDescription() { return description; }
     public String getUrl() { return url; }
     public int getThumbnailResId() { return thumbnailResId; }
-    public int getProgress() { return progress; }
-    public void setProgress(int progress) { this.progress = progress; }
-} 
+
+    public int getCompletedLessons() { return completedLessons; }
+    public void setCompletedLessons(int completedLessons) { this.completedLessons = completedLessons; }
+
+    public int getTotalLessons() { return totalLessons; }
+    public void setTotalLessons(int totalLessons) { this.totalLessons = totalLessons; }
+
+    public boolean isBookmarked() { return bookmarked; }
+    public void setBookmarked(boolean bookmarked) { this.bookmarked = bookmarked; }
+
+    public int getProgressPercent() {
+        if (totalLessons == 0) return 0;
+        return (completedLessons * 100) / totalLessons;
+    }
+}

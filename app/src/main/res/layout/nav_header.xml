@@ -2,11 +2,19 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="200dp"
-    android:background="@drawable/head_img"
+    android:background="@drawable/auth_header_gradient"
     android:gravity="bottom"
     android:orientation="vertical"
     android:padding="16dp"
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/nav_header_profile_image"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginBottom="12dp"
+        android:src="@drawable/ic_profile"
+        android:contentDescription="Profile Picture" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -15,8 +23,8 @@
         android:textAppearance="@style/TextAppearance.AppCompat.Body1"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="#673AB7"
-        android:shadowColor="@color/purple_200"
+        android:textColor="?android:attr/textColorPrimary"
+        android:shadowColor="@color/navy_primary"
         android:shadowDx="1"
         android:shadowDy="1"
         android:shadowRadius="2"/>
@@ -27,8 +35,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:textSize="18sp"
-        android:textColor="#673AB7"
-        android:shadowColor="@color/purple_200"
+        android:textColor="?android:attr/textColorPrimary"
+        android:shadowColor="@color/navy_primary"
         android:shadowDx="1"
         android:shadowDy="1"
         android:shadowRadius="2"/>

@@ -1,0 +1,89 @@
+{
+  "topic": "Java Programming",
+  "questions": [
+    {
+      "question": "Which of these is NOT a primitive data type in Java?",
+      "options": ["int", "double", "String", "boolean"],
+      "answer": 2,
+      "explanation": "String is a class in Java (a reference type), not a primitive data type.",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the size of an int in Java?",
+      "options": ["16-bit", "32-bit", "64-bit", "Depends on OS"],
+      "answer": 1,
+      "explanation": "In Java, an int is strictly defined as a 32-bit signed integer, regardless of the underlying hardware.",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which keyword is used to inherit a class in Java?",
+      "options": ["implements", "inherits", "extends", "super"],
+      "answer": 2,
+      "explanation": "The 'extends' keyword is used to inherit from a superclass.",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the default value of a boolean variable in an array?",
+      "options": ["true", "false", "null", "0"],
+      "answer": 1,
+      "explanation": "The default value for boolean elements in an array is 'false'.",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which method is the entry point of a Java program?",
+      "options": ["start()", "init()", "main()", "run()"],
+      "answer": 2,
+      "explanation": "The main() method is the standard entry point for running a standalone Java application.",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which operator is used to create an object?",
+      "options": ["allocate", "new", "create", "object"],
+      "answer": 1,
+      "explanation": "The 'new' operator is used to allocate memory for a new object.",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Are arrays primitive data types in Java?",
+      "options": ["Yes", "No", "Only int arrays are", "Only String arrays are"],
+      "answer": 1,
+      "explanation": "No, arrays are objects in Java, not primitive types.",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens if a class does not define any constructors?",
+      "options": ["Compilation error", "Runtime error", "A default no-arg constructor is provided", "The class cannot be instantiated"],
+      "answer": 2,
+      "explanation": "The Java compiler automatically inserts a default no-argument constructor if none are explicitly defined.",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which collection allows duplicate elements and maintains insertion order?",
+      "options": ["HashSet", "TreeSet", "ArrayList", "HashMap"],
+      "answer": 2,
+      "explanation": "ArrayList implement the List interface, which allows duplicates and maintains the order of insertion.",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does the 'final' keyword do to a variable?",
+      "options": ["Makes it static", "Makes it unchangeable (constant)", "Makes it inaccessible", "Makes it global"],
+      "answer": 1,
+      "explanation": "A variable declared as 'final' cannot have its value modified after initialization.",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Can an interface implement another interface?",
+      "options": ["No", "Yes, using 'extends'", "Yes, using 'implements'", "Yes, but only in Java 8+"],
+      "answer": 1,
+      "explanation": "An interface can inherit from another interface using the 'extends' keyword.",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "What is the output of 5 + 3 + \"2\"?",
+      "options": ["532", "82", "10", "Error"],
+      "answer": 1,
+      "explanation": "Evaluation is left to right. 5+3=8. Then 8+\"2\" concatenates to \"82\".",
+      "difficulty": "intermediate"
+    }
+  ]
+}

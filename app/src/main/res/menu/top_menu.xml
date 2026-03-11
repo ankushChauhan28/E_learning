@@ -3,12 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     
     <item
-        android:id="@+id/nav_settings"
-        android:icon="@drawable/ic_settings"
-        android:title="Settings"
-        app:showAsAction="never"/>
-
-    <item
         android:id="@+id/nav_about"
         android:icon="@drawable/ic_about"
         android:title="About Us"

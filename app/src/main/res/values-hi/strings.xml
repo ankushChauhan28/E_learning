@@ -10,4 +10,15 @@
     <string name="theme_light">लाइट मोड</string>
     <string name="theme_dark">डार्क मोड</string>
     <string name="theme_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="about_us">हमारे बारे में</string>
+    <string name="about_us_content">हमारा प्लेटफ़ॉर्म बीसीए (BCA) छात्रों को कंप्यूटर विज्ञान विषयों को आसानी से सीखने में मदद करने के लिए डिज़ाइन किया गया है। हम छात्रों की शैक्षणिक यात्रा में सहायता करने के लिए अध्ययन सामग्री, प्रोग्रामिंग ट्यूटोरियल और उपयोगी संसाधन प्रदान करते हैं।\n\nहमारा लक्ष्य प्रत्येक बीसीए छात्र के लिए सीखने को सरल, स्पष्ट और उपयोगी बनाना है।</string>
+    <string name="about_us_join">सीखें। अभ्यास करें। सफल हों। \uD83C\uDF93\uD83D\uDCBB</string>
+    <string name="support_title">समर्थन</string>
+    <string name="contact_support">समर्थन से संपर्क करें</string>
+    <string name="submit_feedback">प्रतिक्रिया सबमिट करें</string>
+    <string name="faq_help">सामान्य प्रश्न/सहायता केंद्र</string>
+    <string name="contact_info">संपर्क जानकारी</string>
+    <string name="email_support">ईमेल: ankushchauhan.in@gmail.com</string>
+    <string name="phone_support">फ़ोन: +91 8218204458</string>
+    <string name="hours_support">घंटे: सोमवार-शुक्रवार, सुबह 9:00 बजे - शाम 6:00 बजे</string>
 </resources> 

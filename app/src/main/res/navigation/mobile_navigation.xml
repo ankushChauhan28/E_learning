@@ -27,20 +27,13 @@
         android:name="com.example.creative_learn.ui.search.SearchFragment"
         android:label="Search" />
 
-    <fragment
-        android:id="@+id/nav_quiz"
-        android:name="com.example.creative_learn.ui.quiz.QuizFragment"
-        android:label="Quiz" />
+
 
     <fragment
         android:id="@+id/nav_profile"
         android:name="com.example.creative_learn.ui.profile.ProfileFragment"
         android:label="Profile" />
 
-    <fragment
-        android:id="@+id/nav_settings"
-        android:name="com.example.creative_learn.ui.settings.SettingsFragment"
-        android:label="Settings" />
 
     <fragment
         android:id="@+id/nav_about"
@@ -54,32 +47,15 @@
         <argument
             android:name="title"
             app:argType="string" />
-        <action
-            android:id="@+id/action_courseDetails_to_videoPlayer"
-            app:destination="@id/nav_video_player" />
-    </fragment>
-
-    <fragment
-        android:id="@+id/nav_video_player"
-        android:name="com.example.creative_learn.ui.video.VideoPlayerFragment"
-        android:label="Video Player">
         <argument
-            android:name="title"
-            app:argType="string" />
-        <argument
-            android:name="description"
-            app:argType="string" />
-        <argument
-            android:name="videoFileName"
-            app:argType="string" />
-        <argument
-            android:name="videoResourceId"
+            android:name="thumbnail"
             app:argType="integer" />
+        <argument
+            android:name="url"
+            app:argType="string" />
     </fragment>
 
-    <action
-        android:id="@+id/action_global_settings"
-        app:destination="@id/nav_settings" />
+
     <action
         android:id="@+id/action_global_about"
         app:destination="@id/nav_about" />
